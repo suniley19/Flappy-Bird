@@ -13,6 +13,8 @@ const BIRD_WIDTH = 10;
 const BIRD_HEIGHT = 10;
 const PIPE_WIDTH = 50;
 const PIPE_GAP = 125;
+let score = 0;
+
 
 // Bird variables
 let birdX = 10;
@@ -172,11 +174,20 @@ function loop() {
 
     // forgot to mvoe the pipes
     pipeX -= 1.5;
+
+    // if pipe moved past the bird, count score
+if (pipeX + PIPE_WIDTH < 50 && !scored) {
+    score++;
+    scored = true;
+}
+
     // if the pipe moves out of the frame we need to reset the pipe
-    if (pipeX < -50) {
-        pipeX = 400;
-        pipeY = Math.random() * (canvas.height - PIPE_GAP) + PIPE_WIDTH;
-    }
+if (pipeX < -PIPE_WIDTH) {
+    pipeX = 400;
+    pipeY = Math.random() * (canvas.height - PIPE_GAP) + PIPE_WIDTH;
+    scored = false;
+}
+
 
     // apply gravity to the bird and let it move
     birdVelocity += birdAcceleration;
@@ -184,6 +195,10 @@ function loop() {
 
     // always check if you call the function ...
     increaseScore()
+    ctx.fillStyle = "black";
+ctx.font = "20px Arial";
+ctx.fillText("Score: " + score, 10, 25);
+
     requestAnimationFrame(loop);
 }
 
